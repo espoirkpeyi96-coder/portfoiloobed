@@ -130,7 +130,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
 /* 03. Utilitaires de mise en page ----------------------------------------- */
 .wrap {
-  width: min(100% - 2.5rem, var(--wrap));
+  width: min(100% - clamp(3rem, 8vw, 4.5rem), var(--wrap));
   margin-inline: auto;
   position: relative;
   z-index: 1;
@@ -317,6 +317,18 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   letter-spacing: -0.03em;
   white-space: nowrap;
   position: relative;
+  box-shadow: 0 5px 14px rgba(24, 35, 48, 0.18);
+}
+.brand__mark::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--ivory);
+  border-radius: 50%;
+  background: var(--coral);
 }
 .brand__mark span { color: var(--green); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
@@ -485,6 +497,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0 clamp(3rem, 1.5rem + 5vw, 6rem);
   position: relative;
   overflow: hidden;
+  background: #fff;
 }
 .hero::before {
   content: "";
@@ -506,7 +519,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   bottom: 2.5rem;
   border: 1px solid rgba(86, 141, 114, 0.18);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 2.8rem var(--ivory), inset 0 0 0 2.9rem rgba(86, 141, 114, 0.12);
+  box-shadow: inset 0 0 0 2.8rem #fff, inset 0 0 0 2.9rem rgba(86, 141, 114, 0.12);
   pointer-events: none;
 }
 .hero__grid {
@@ -520,7 +533,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 }
 .hero__text { position: relative; z-index: 2; }
 .hero h1 {
-  max-width: 12ch;
+  max-width: 14ch;
   margin: 0.005em 0 0.24em;
   font-family: var(--font-sans);
   font-size: clamp(2.65rem, 1.5rem + 5vw, 5.15rem);
@@ -532,6 +545,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   display: block;
   white-space: nowrap;
 }
+.hero h1 .line:first-child { font-weight: 800; }
 .hero h1.is-visible .line {
   animation: heroNameIn 0.75s var(--ease) both;
 }
@@ -545,6 +559,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   color: var(--coral);
   letter-spacing: -0.055em;
 }
+.hero h1 .line:first-child .accent { font-weight: 700; }
 @keyframes heroNameIn {
   from {
     opacity: 0;
@@ -618,7 +633,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   background: var(--card);
   aspect-ratio: 4 / 4.75;
   object-fit: cover;
-  box-shadow: none;
+  box-shadow: 0 18px 20px -12px rgba(249, 70, 11, 0.32);
 }
 .hero__portrait::before {
   content: "";
@@ -649,41 +664,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 }
 .portrait-tag span { color: var(--green); }
 
-.stat-strip {
-  display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
-}
-.stat {
-  background: var(--card);
-  padding: 1.35rem 1.45rem;
-  transition: background-color 0.28s var(--ease), transform 0.28s var(--ease);
-}
-.stat:hover { background: #fff; transform: translateY(-3px); }
-.stat__value {
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
-  font-style: italic;
-  line-height: 1;
-  color: var(--ink);
-  display: block;
-  margin-bottom: 0.35rem;
-}
-.stat__label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  line-height: 1.4;
-  display: block;
-}
-
 @media (max-width: 939px) {
   .hero__portrait {
     width: min(82%, 410px);
@@ -712,13 +692,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
     right: -1rem;
     bottom: 0.9rem;
   }
-  .stat-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .stat {
-    min-height: 118px;
-    padding: 1.1rem;
-  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(1.9rem, 9.5vw, 2.65rem); }
 }
 
 /* Bandeau défilant (marquee) */
@@ -1152,8 +1129,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   .card:hover,
   .project:hover,
   .panel:hover,
-  .contact-card:hover,
-  .stat:hover { transform: none; }
+  .contact-card:hover { transform: none; }
   .whatsapp-float:hover { transform: none; }
   .skill:hover { padding-inline: 0; }
 }
