@@ -252,6 +252,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .btn--ghost:hover { background: rgba(32, 42, 53, 0.05); box-shadow: none; }
 .btn--ink { --btn-bg: var(--ink); --btn-fg: var(--card); }
 .btn--ink:hover { box-shadow: 0 10px 22px rgba(32, 42, 53, 0.28); }
+.btn--contact { --btn-bg: var(--coral); --btn-fg: #fff; }
+.btn--contact:hover { background: var(--ink); box-shadow: 0 10px 22px rgba(32, 42, 53, 0.28); }
 .btn--green { --btn-bg: var(--green); --btn-fg: var(--ink); }
 .btn .btn__arrow { transition: transform 0.25s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(4px); }
@@ -545,7 +547,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   display: block;
   white-space: nowrap;
 }
-.hero h1 .line:first-child { font-weight: 800; }
+.hero__name { font-size: 0.9em; font-weight: 800; }
 .hero h1.is-visible .line {
   animation: heroNameIn 0.75s var(--ease) both;
 }
