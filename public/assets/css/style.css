@@ -468,13 +468,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem 1.5rem;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding-top: 1.4rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: rgba(244, 241, 234, 0.55);
+  text-align: center;
 }
 .footer__bottom p { margin: 0; max-width: none; }
 
